@@ -1,5 +1,5 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
+  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "yoine-room-server",
   "main": "index.js",
   "compatibility_date": "2026-07-01",
@@ -11,12 +11,12 @@
       }
     ]
   },
-  "exports": {
-    "GameRoom": {
-      "type": "durable-object",
-      "storage": "sqlite"
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["GameRoom"]
     }
-  },
+  ],
   "vars": {
     "ROOM_TTL_HOURS": "8"
   }
